@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — AURUM</title>
+<meta name="description" content="Log in or create your free AURUM account.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/vendor/ethers/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb gold" style="width:420px;height:420px; top:0; left:-140px;"></div>
+<div class="glow-orb cyan" style="width:420px;height:420px; bottom:-100px; right:-140px;"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">AURUM</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="features.html" data-i18n="nav_features">Features</a></li>
+      <li><a href="pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="blockchain.html" data-i18n="nav_blockchain">Blockchain</a></li>
+      <li class="nav-more" id="navMore">
+        <a href="#" data-i18n="nav_more">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-more-menu">
+          <a href="about.html"><span data-i18n="nav_about">About</span></a>
+          <a href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
+          <a href="contact.html"><span data-i18n="nav_contact">Contact</span></a>
+          <a href="login.html" class="active"><span data-i18n="nav_login">Login</span></a>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="padding-top:160px; padding-bottom:120px; position:relative; z-index:1;">
+  <div class="container">
+    <div class="auth-wrap">
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login" data-i18n="tab_login">Log In</button>
+        <button class="auth-tab" data-tab="register" data-i18n="tab_register">Sign Up</button>
+      </div>
+
+      <div class="form-card">
+
+        <div class="auth-panel active" id="panel-login">
+          <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:6px;" data-i18n="login_title">Welcome back</h2>
+          <p style="color:var(--gray); font-size:0.9rem; margin-bottom:26px;" data-i18n="login_sub">Log in to access your AURUM dashboard.</p>
+
+          <div class="form-group"><label data-i18n="form_email">Email address</label><input type="email" placeholder="you@company.com"></div>
+          <div class="form-group"><label data-i18n="form_password">Password</label><input type="password" placeholder="••••••••"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;">
+            <label class="form-check" style="margin-bottom:0;"><input type="checkbox"><span data-i18n="form_remember">Remember me</span></label>
+            <a href="#" class="forgot-link" data-i18n="form_forgot">Forgot password?</a>
+          </div>
+          <button type="button" class="btn-primary" style="width:100%; text-align:center;" data-i18n="login_submit">Log In</button>
+
+          <div class="auth-divider"><span data-i18n="or_continue">or continue with</span></div>
+          <div class="social-auth">
+            <button class="btn-social"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.3-1.7 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.1 14.7 2 12 2 6.9 2 2.7 6.1 2.7 11.2S6.9 20.4 12 20.4c6.9 0 9.3-4.8 9.3-7.3 0-.5 0-.9-.1-1.2H12z"/></svg><span data-i18n="social_google">Continue with Google</span></button>
+            <button class="btn-social"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 1c.1 1.1-.3 2.2-1 3-.7.8-1.9 1.5-3 1.4-.1-1.1.4-2.2 1-3 .8-.8 2-1.4 3-1.4zM20.6 17.2c-.5 1.1-.8 1.6-1.4 2.6-1 1.4-2.3 3.2-4 3.2-1.5 0-1.9-1-3.9-1s-2.5 1-4 1c-1.7 0-2.9-1.6-4-3-2.6-3.7-2.9-8.1-1.3-10.5C3 8 4.7 6.8 6.3 6.8c1.6 0 2.6 1 4 1 1.3 0 2.1-1 4-1 1.4 0 2.9.8 4 2.1-3.5 1.9-2.9 6.9.3 8.3z"/></svg><span data-i18n="social_apple">Continue with Apple</span></button>
+            <button class="btn-social" id="walletLoginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16"/></svg><span id="walletLoginLabel" data-i18n="social_wallet">Continue with Wallet</span></button>
+          </div>
+
+          <p class="auth-foot"><span data-i18n="login_no_account">Don't have an account?</span> <a href="#" data-i18n="login_signup_link" data-switch-tab="register">Sign up</a></p>
+        </div>
+
+        <div class="auth-panel" id="panel-register">
+          <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:6px;" data-i18n="register_title">Create your account</h2>
+          <p style="color:var(--gray); font-size:0.9rem; margin-bottom:26px;" data-i18n="register_sub">Start your 14-day free trial — no credit card required.</p>
+
+          <div class="form-group"><label data-i18n="form_name">Full name</label><input type="text" placeholder="Ahmed Hassan"></div>
+          <div class="form-group"><label data-i18n="form_email">Email address</label><input type="email" placeholder="you@company.com"></div>
+          <div class="form-row">
+            <div class="form-group"><label data-i18n="form_password">Password</label><input type="password" placeholder="••••••••"></div>
+            <div class="form-group"><label data-i18n="form_confirm_password">Confirm password</label><input type="password" placeholder="••••••••"></div>
+          </div>
+          <label class="form-check"><input type="checkbox"><span data-i18n="form_agree">I agree to the Terms of Service and Privacy Policy</span></label>
+          <button type="button" class="btn-primary" style="width:100%; text-align:center;" data-i18n="register_submit">Create Account</button>
+
+          <div class="auth-divider"><span data-i18n="or_continue">or continue with</span></div>
+          <div class="social-auth">
+            <button class="btn-social"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.3-1.7 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.1 14.7 2 12 2 6.9 2 2.7 6.1 2.7 11.2S6.9 20.4 12 20.4c6.9 0 9.3-4.8 9.3-7.3 0-.5 0-.9-.1-1.2H12z"/></svg><span data-i18n="social_google">Continue with Google</span></button>
+            <button class="btn-social" id="walletLoginBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16"/></svg><span id="walletLoginLabel2" data-i18n="social_wallet">Continue with Wallet</span></button>
+          </div>
+
+          <p class="auth-foot"><span data-i18n="register_have_account">Already have an account?</span> <a href="#" data-i18n="register_login_link" data-switch-tab="login">Log in</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;">AURUM</div>
+    <p data-i18n="footer_text">© 2026 AURUM. The Future of Digital Wealth.</p>
+    <div class="foot-links">
+      <a href="#" data-i18n="foot_privacy">Privacy Policy</a>
+      <a href="#" data-i18n="foot_terms">Terms of Service</a>
+      <a href="#" data-i18n="foot_license">License</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  function switchTab(name){
+    document.querySelectorAll('.auth-tab').forEach(t=> t.classList.toggle('active', t.getAttribute('data-tab') === name));
+    document.getElementById('panel-login').classList.toggle('active', name === 'login');
+    document.getElementById('panel-register').classList.toggle('active', name === 'register');
+  }
+  document.querySelectorAll('.auth-tab').forEach(t=> t.addEventListener('click', ()=> switchTab(t.getAttribute('data-tab'))));
+  document.querySelectorAll('[data-switch-tab]').forEach(a=>{
+    a.addEventListener('click', (e)=>{ e.preventDefault(); switchTab(a.getAttribute('data-switch-tab')); });
+  });
+
+  /* "Continue with Wallet" reuses the same ethers.js connect flow as the rest of the site */
+  async function connectWallet(labelEl){
+    if(typeof window.ethereum === 'undefined'){
+      const original = labelEl.textContent;
+      labelEl.textContent = 'Install MetaMask';
+      setTimeout(()=>{ labelEl.textContent = original; }, 2200);
+      return;
+    }
+    try{
+      const provider = new ethers.providers.Web3Provider(window.ethereum);
+      const accounts = await provider.send('eth_requestAccounts', []);
+      const addr = accounts[0];
+      labelEl.textContent = addr.slice(0,6) + '…' + addr.slice(-4);
+    }catch(err){ console.warn('Wallet connection cancelled', err); }
+  }
+  const b1 = document.getElementById('walletLoginBtn'), l1 = document.getElementById('walletLoginLabel');
+  const b2 = document.getElementById('walletLoginBtn2'), l2 = document.getElementById('walletLoginLabel2');
+  if(b1) b1.addEventListener('click', ()=> connectWallet(l1));
+  if(b2) b2.addEventListener('click', ()=> connectWallet(l2));
+});
+</script>
+</body>
+</html>

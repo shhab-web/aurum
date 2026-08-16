@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM — Premium Fintech & Crypto HTML Template</title>
+<meta name="description" content="AURUM: a 10-page fintech & crypto HTML template with 5 languages, live dashboard charts, a 3D blockchain visual, and Web3 wallet connect. One-time license, fully offline-capable.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb gold" style="width:520px;height:520px; top:-120px; left:50%; transform:translateX(-50%);"></div>
+<div class="glow-orb cyan" style="width:420px;height:420px; bottom:0; right:-160px;"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="sales.html" class="logo">AURUM</a>
+    <ul class="nav-links">
+      <li><a href="#gallery" data-i18n="sales_gallery_title">Pages</a></li>
+      <li><a href="#features" data-i18n="sales_features_title">Features</a></li>
+      <li><a href="#license" data-i18n="sales_pricing_title">License</a></li>
+      <li><a href="#faq" data-i18n="faq_eyebrow">FAQ</a></li>
+      <li><a href="index.html" data-i18n="sales_cta_demo">View Live Demo</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+      <a href="#license" class="btn-primary" data-i18n="sales_cta_buy">Get AURUM Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="sales-hero">
+  <div class="container sales-hero-inner">
+    <span class="kicker" data-i18n="sales_kicker">Limited-Time Launch Pricing</span>
+    <h1 data-i18n="sales_hero_title">AURUM — Premium Fintech & Crypto HTML Template</h1>
+    <p class="subtitle" data-i18n="sales_hero_sub">10 fully-coded pages, 5 languages, live charts, 3D visuals, and Web3-ready — everything you need to launch a premium fintech or crypto site today.</p>
+    <div class="hero-ctas" style="justify-content:center;">
+      <a href="#license" class="btn-primary" data-i18n="sales_cta_buy">Get AURUM Now</a>
+      <a href="index.html" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span data-i18n="sales_cta_demo">View Live Demo</span>
+      </a>
+    </div>
+    <div class="trust-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="sales_trust1">Instant download</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="sales_trust2">Free updates for 1 year</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="sales_trust3">Full documentation included</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="sales_kicker">Limited-Time Launch Pricing</span>
+      <h2 data-i18n="sales_gallery_title">10 pages, fully designed</h2>
+      <p data-i18n="sales_gallery_sub">Every page in the flow — home to login — ready to launch, in 5 languages.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <a href="index.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:70%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 5-8"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_home">Home</h4><p data-i18n="hero_title_1">Invest Smartly</p></div>
+      </a>
+      <a href="features.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:55%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5"><path d="M12 2a5 5 0 00-5 5v2a5 5 0 0010 0V7a5 5 0 00-5-5z"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_features">Features</h4><p data-i18n="feat_head_title">Built for serious investors</p></div>
+      </a>
+      <a href="pricing.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:65%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_pricing">Pricing</h4><p data-i18n="price_head_title">Simple, transparent pricing</p></div>
+      </a>
+      <a href="dashboard.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:48%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_dashboard">Dashboard</h4><p data-i18n="dash_head_title">Your portfolio, at a glance</p></div>
+      </a>
+      <a href="blockchain.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:60%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_blockchain">Blockchain</h4><p data-i18n="chain_head_title">Blockchain-Powered Finance</p></div>
+      </a>
+      <a href="about.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:52%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_about">About</h4><p data-i18n="about_head_title">Built by investors, for investors</p></div>
+      </a>
+      <a href="blog.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:58%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_blog">Blog</h4><p data-i18n="blog_head_title">Insights on AI, markets & blockchain</p></div>
+      </a>
+      <a href="contact.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:44%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_contact">Contact</h4><p data-i18n="contact_head_title">Let's talk</p></div>
+      </a>
+      <a href="login.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:50%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div></div>
+        <div class="gallery-copy"><h4 data-i18n="nav_login">Login</h4><p data-i18n="login_title">Welcome back</p></div>
+      </a>
+      <a href="404.html" class="gallery-tile" style="text-decoration:none; color:inherit;">
+        <div class="gallery-preview"><div class="gp-bar accent"></div><div class="gp-bar" style="width:38%"></div><div class="gp-block"><svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div></div>
+        <div class="gallery-copy"><h4>404</h4><p data-i18n="error_title">Page not found</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="sales_kicker">Limited-Time Launch Pricing</span>
+      <h2 data-i18n="sales_features_title">Everything included</h2>
+      <p data-i18n="sales_features_sub">Built for resale — professional, documented, and easy to customize.</p>
+    </div>
+
+    <div class="features-grid" style="grid-template-columns:repeat(5,1fr);">
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><h3 data-i18n="sf1_title">10 Complete Pages</h3><p data-i18n="sf1_desc">Home, Features, Pricing, Dashboard, Blockchain, About, Blog, Contact, Login, and 404 — all fully designed.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg></div><h3 data-i18n="sf2_title">5 Languages Built-In</h3><p data-i18n="sf2_desc">English, Arabic (RTL), Chinese, Hindi, and French — switch instantly, no reload.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 5-8"/></svg></div><h3 data-i18n="sf3_title">Live Dashboard Charts</h3><p data-i18n="sf3_desc">Real Chart.js line and doughnut charts, not static images.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L15.5 16.5M15.5 7.5L8.5 16.5"/></svg></div><h3 data-i18n="sf4_title">3D Blockchain Visual</h3><p data-i18n="sf4_desc">A custom Three.js network globe, generated in code — no 3D files to manage.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16"/></svg></div><h3 data-i18n="sf5_title">Web3 Wallet Connect</h3><p data-i18n="sf5_desc">A real MetaMask connection flow via ethers.js, ready to extend.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 11-12.73 0"/><path d="M12 2v10"/></svg></div><h3 data-i18n="sf6_title">100% Offline-Capable</h3><p data-i18n="sf6_desc">Every library is bundled locally — no CDN dependency except optional fonts.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3 data-i18n="sf7_title">Fully Responsive</h3><p data-i18n="sf7_desc">Looks sharp from a small phone to an ultra-wide monitor.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><h3 data-i18n="sf8_title">Well Documented</h3><p data-i18n="sf8_desc">A complete setup guide covers every customization point.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.688-1.688h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div><h3 data-i18n="sf9_title">Easy to Rebrand</h3><p data-i18n="sf9_desc">One CSS file controls every color, font, and spacing token.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M7 21l-4-4 4-4"/><path d="M21 7H7M3 17h14"/></svg></div><h3 data-i18n="sf10_title">RTL Ready</h3><p data-i18n="sf10_desc">Arabic support isn't bolted on — it's a first-class layout direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:36px;">
+      <span class="eyebrow" data-i18n="sales_stack_title">Built with modern, trusted tools</span>
+    </div>
+    <div class="stack-row">
+      <div class="stack-badge"><span class="sb-dot" style="background:#E34C26;"></span>HTML5</div>
+      <div class="stack-badge"><span class="sb-dot" style="background:#264DE4;"></span>CSS3</div>
+      <div class="stack-badge"><span class="sb-dot" style="background:#F7DF1E;"></span>JavaScript</div>
+      <div class="stack-badge"><span class="sb-dot" style="background:#00D4FF;"></span>Three.js</div>
+      <div class="stack-badge"><span class="sb-dot" style="background:#88CE02;"></span>GSAP</div>
+      <div class="stack-badge"><span class="sb-dot" style="background:#FF6384;"></span>Chart.js</div>
+      <div class="stack-badge"><span class="sb-dot" style="background:#FFD700;"></span>ethers.js</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="license">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="sales_kicker">Limited-Time Launch Pricing</span>
+      <h2 data-i18n="sales_pricing_title">Choose your license</h2>
+      <p data-i18n="sales_pricing_sub">One-time payment. No subscriptions.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="tier-name" data-i18n="lic1_name">Regular License</div>
+        <p class="tier-desc" data-i18n="lic1_desc">For one personal project or a single client.</p>
+        <div class="tier-price"><b>$79</b></div>
+        <ul class="tier-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic1_f1">Use on 1 end product</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic1_f2">All 10 pages + full source files</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic1_f3">Free updates for 1 year</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic1_f4">Email support</span></li>
+        </ul>
+        <a href="#" class="btn-secondary" data-i18n="lic1_cta">Get Regular License</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="tier-badge" data-i18n="lic2_badge">Most Popular</div>
+        <div class="tier-name" data-i18n="lic2_name">Extended License</div>
+        <p class="tier-desc" data-i18n="lic2_desc">For SaaS products or projects with many end users.</p>
+        <div class="tier-price"><b>$149</b></div>
+        <ul class="tier-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic2_f1">Everything in Regular</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic2_f2">Use in multi-user end products</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic2_f3">Free updates for 1 year</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic2_f4">Priority email support</span></li>
+        </ul>
+        <a href="#" class="btn-primary" data-i18n="lic2_cta">Get Extended License</a>
+      </div>
+
+      <div class="price-card">
+        <div class="tier-name" data-i18n="lic3_name">Agency + Support</div>
+        <p class="tier-desc" data-i18n="lic3_desc">For agencies delivering to multiple clients.</p>
+        <div class="tier-price"><b>$299</b></div>
+        <ul class="tier-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic3_f1">Everything in Extended</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic3_f2">Use across multiple client projects</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic3_f3">1-on-1 setup call</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="lic3_f4">Priority support, 90 days</span></li>
+        </ul>
+        <a href="#" class="btn-secondary" data-i18n="lic3_cta">Get Agency License</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="faq_eyebrow">Questions</span>
+      <h2 data-i18n="faq_title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="tfaq_q1">Do I need coding skills to use this?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="tfaq_a1">Basic HTML/CSS knowledge helps, but the documentation walks through every customization step-by-step.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="tfaq_q2">Can I use this for a client project?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="tfaq_a2">Yes — see license.txt for exactly which tier covers client work and how many clients.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="tfaq_q3">Does it work without an internet connection?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="tfaq_a3">Yes. Every library is bundled locally; only Google Fonts loads externally by default, and even that's optional to remove.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="tfaq_q4">Do you offer support?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="tfaq_a4">Yes — the support channel and response times are listed in the documentation included with your purchase.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-section">
+      <span class="eyebrow" data-i18n="sales_kicker">Limited-Time Launch Pricing</span>
+      <h2 data-i18n="sales_final_title">Ready to launch your fintech site?</h2>
+      <p data-i18n="sales_final_sub">Get instant access to all 10 pages, 5 languages, and full documentation.</p>
+      <div class="cta-actions">
+        <a href="#license" class="btn-primary" data-i18n="sales_cta_buy">Get AURUM Now</a>
+        <a href="index.html" class="btn-secondary" data-i18n="sales_cta_demo">View Live Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;">AURUM</div>
+    <p data-i18n="sales_footer_note">One-time purchase. No subscriptions, no hidden fees.</p>
+    <div class="foot-links">
+      <a href="index.html" data-i18n="sales_cta_demo">View Live Demo</a>
+      <a href="#" data-i18n="foot_privacy">Privacy Policy</a>
+      <a href="#" data-i18n="foot_terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>

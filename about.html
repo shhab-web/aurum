@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — AURUM</title>
+<meta name="description" content="AURUM was built by traders and engineers who wanted honest, AI-assisted, blockchain-secured investing.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/ethers/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb gold" style="width:460px;height:460px; top:-80px; left:-140px;"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">AURUM</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="features.html" data-i18n="nav_features">Features</a></li>
+      <li><a href="pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="blockchain.html" data-i18n="nav_blockchain">Blockchain</a></li>
+      <li class="nav-more" id="navMore">
+        <a href="#" data-i18n="nav_more">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-more-menu">
+          <a href="about.html" class="active"><span data-i18n="nav_about">About</span></a>
+          <a href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
+          <a href="contact.html"><span data-i18n="nav_contact">Contact</span></a>
+          <a href="login.html"><span data-i18n="nav_login">Login</span></a>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+      <button class="btn-wallet" id="walletBtn">
+        <span class="dot"></span>
+        <span id="walletLabel" data-i18n="wallet_connect">Connect Wallet</span>
+      </button>
+      <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a><span class="sep">/</span><span data-i18n="about_crumb">About</span></div>
+    <span class="eyebrow" data-i18n="story_eyebrow">Our Story</span>
+    <h1 data-i18n="about_head_title">Built by investors, for investors</h1>
+    <p data-i18n="about_head_sub">AURUM started as a frustration with clunky, opaque finance tools — and became a platform thousands trust with their portfolios.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split">
+      <div class="split-media">
+        <div class="story-panel">
+          <div class="story-panel-top">
+            <span class="story-badge">EST. 2022</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="story-stat">
+            <b data-count="140">0K+</b>
+            <span data-i18n="story_stat_caption">Active investors and counting</span>
+          </div>
+          <ul class="story-milestones">
+            <li><span class="m-year">2022</span><div class="m-dot-line"><span class="m-dot"></span><span class="m-line"></span></div><span class="m-text" data-i18n="m1_text">Founded by traders and engineers</span></li>
+            <li><span class="m-year">2023</span><div class="m-dot-line"><span class="m-dot"></span><span class="m-line"></span></div><span class="m-text" data-i18n="m2_text">Raised Series A funding</span></li>
+            <li><span class="m-year">2024</span><div class="m-dot-line"><span class="m-dot"></span><span class="m-line"></span></div><span class="m-text" data-i18n="m3_text">Expanded to 40+ countries</span></li>
+            <li><span class="m-year">2026</span><div class="m-dot-line"><span class="m-dot"></span></div><span class="m-text" data-i18n="m4_text">Crossed 140,000 active investors</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="split-copy">
+        <span class="eyebrow" data-i18n="story_eyebrow">Our Story</span>
+        <h2 data-i18n="story_title">From side project to platform</h2>
+        <p data-i18n="story_desc">AURUM began in 2022 when a small team of traders and engineers got tired of switching between five different apps just to understand their own portfolio. We built the tool we wished existed — AI-assisted, blockchain-secured, and honest about risk. Today AURUM serves investors in over 40 countries, in five languages, without ever taking custody of a single wallet.</p>
+        <ul class="split-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="story_li1">Founded in 2022 by traders and engineers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="story_li2">140,000+ active investors across 40+ countries</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="story_li3">Non-custodial by design — your keys, always</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="mission_eyebrow">Our Mission</span>
+      <h2 data-i18n="mission_title">Make sophisticated investing honest and accessible</h2>
+      <p data-i18n="mission_desc">We believe good financial tools should explain themselves, protect your custody, and work the same way whether you speak Arabic, Chinese, Hindi, French, or English.</p>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-box"><b data-count="2.4">$0B</b><span data-i18n="stat_aum">Assets managed</span></div>
+      <div class="stat-box"><b data-count="140">0K+</b><span data-i18n="stat_users">Active investors</span></div>
+      <div class="stat-box"><b data-count="40">0+</b><span data-i18n="stat_countries">Countries served</span></div>
+      <div class="stat-box"><b data-count="5">0</b><span data-i18n="stat_languages">Languages supported</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="team_eyebrow">The Team</span>
+      <h2 data-i18n="team_title">Small team, high conviction</h2>
+      <p data-i18n="team_subtitle">AURUM is built by a distributed team of engineers, designers, and market researchers.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">LK</div><h3>Layla Karim</h3><span data-i18n="team_role1">CEO & Co-Founder</span></div>
+      <div class="team-card"><div class="team-avatar">DM</div><h3>Daniel Moreau</h3><span data-i18n="team_role2">Head of Engineering</span></div>
+      <div class="team-card"><div class="team-avatar">AS</div><h3>Aisha Suleiman</h3><span data-i18n="team_role3">Head of AI Research</span></div>
+      <div class="team-card"><div class="team-avatar">RT</div><h3>Rohan Thakur</h3><span data-i18n="team_role4">Head of Design</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-section">
+      <span class="eyebrow" data-i18n="cta_eyebrow">Start Today</span>
+      <h2 data-i18n="about_cta_title">Join thousands of investors on AURUM</h2>
+      <p data-i18n="about_cta_sub">Create your free account and see what an honest investing platform feels like.</p>
+      <div class="cta-actions">
+        <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+        <a href="contact.html" class="btn-secondary" data-i18n="cta_talk">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;">AURUM</div>
+    <p data-i18n="footer_text">© 2026 AURUM. The Future of Digital Wealth.</p>
+    <div class="foot-links">
+      <a href="#" data-i18n="foot_privacy">Privacy Policy</a>
+      <a href="#" data-i18n="foot_terms">Terms of Service</a>
+      <a href="#" data-i18n="foot_license">License</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>

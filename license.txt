@@ -1,0 +1,113 @@
+================================================================================
+ AURUM — Premium Fintech & Crypto HTML Template
+ LICENSE
+================================================================================
+
+This license file governs your use of the AURUM HTML template (the
+"Template"): all HTML, CSS, and JavaScript files authored for this
+product, plus the bundled character illustration in assets/images/.
+
+It does NOT govern the third-party libraries vendored in assets/vendor/
+(Three.js, GSAP, ethers.js, Chart.js) or Google Fonts — those remain
+under their own original licenses, summarized in section 4 below.
+
+--------------------------------------------------------------------------------
+1. LICENSE TIERS
+--------------------------------------------------------------------------------
+
+REGULAR LICENSE
+  Grants the buyer the right to use the Template to build ONE (1) end
+  product, for either:
+    - your own use, or
+    - a single paying client,
+  where that end product is not itself sold, resold, or redistributed
+  as a template, theme, or reusable product to others.
+
+  Examples covered by a Regular License:
+    - Using AURUM as the live website for your own fintech company.
+    - Building one client's investment-platform marketing site from it.
+
+  Examples NOT covered by a Regular License (need Extended):
+    - Reselling the Template itself, modified or not.
+    - Using it as the base for a SaaS product with many paying end users.
+    - Bundling it into a website builder, theme marketplace, or
+      page-builder library available to multiple customers.
+
+EXTENDED LICENSE
+  Grants everything in the Regular License, plus the right to use the
+  Template in an end product that is itself sold to, or used by,
+  multiple end users — for example:
+    - A SaaS platform built on AURUM with many paying subscribers.
+    - An agency starter kit resold to multiple clients.
+    - A theme/template bundle distributed to multiple buyers.
+
+  An Extended License does NOT permit reselling the raw Template files
+  themselves as a competing template product (see section 2).
+
+--------------------------------------------------------------------------------
+2. WHAT IS NEVER PERMITTED (either license tier)
+--------------------------------------------------------------------------------
+  - Reselling, sublicensing, or redistributing the Template's source
+    files (as-is or after only cosmetic changes) as your own template,
+    theme, or "starter kit" product on any marketplace (JVZoo,
+    WarriorPlus, Gumroad, ThemeForest, etc.), whether free or paid.
+  - Claiming authorship of the Template's design or code.
+  - Extracting assets/images/ai-copilot.(png|webp) for use outside this
+    Template's licensed distribution.
+  - Using the Template to build content that is illegal, or that
+    infringes the rights of others.
+
+--------------------------------------------------------------------------------
+3. WHAT'S PERMITTED (both license tiers)
+--------------------------------------------------------------------------------
+  - Edit any text, color, font, layout, image, or script freely.
+  - Add, remove, or rebrand pages.
+  - Translate into additional languages or remove existing ones.
+  - Deploy on unlimited domains YOU own or control, for the single end
+    product your license tier covers.
+  - Use in client work (Regular = 1 client per license purchased;
+    Extended = per the marketplace listing's stated seat/client terms).
+
+--------------------------------------------------------------------------------
+4. THIRD-PARTY LIBRARIES (bundled, separately licensed)
+--------------------------------------------------------------------------------
+  Three.js (v0.128.0)     MIT License — https://github.com/mrdoob/three.js
+  GSAP + ScrollTrigger (v3.12.5)  See GSAP's license terms at
+                    https://gsap.com/licensing/ — free for most
+                    use cases including this template; a "no
+                    charge" GSAP license covers standard use in
+                    end products. Review GSAP's current terms if
+                    your use case is unusual (e.g. reselling GSAP
+                    itself, or certain SaaS configurations).
+  ethers.js (v5.7.2)      MIT License — https://github.com/ethers-io/ethers.js
+  Chart.js (v4.5.0)      MIT License — https://github.com/chartjs/Chart.js
+  Google Fonts (Inter, Space Mono, Cairo,
+    Noto Sans SC, Noto Sans Devanagari)   SIL Open Font License —
+                    https://fonts.google.com
+
+  These licenses are permissive and generally allow free use, including
+  commercial use, without attribution requirements. This summary is
+  informational, not legal advice — consult each project's official
+  license file if you need certainty for an unusual use case.
+
+--------------------------------------------------------------------------------
+5. NO WARRANTY
+--------------------------------------------------------------------------------
+  The Template is provided "as is," without warranty of any kind. The
+  author is not liable for any damages or losses arising from its use,
+  including but not limited to lost profits, lost data, or business
+  interruption.
+
+--------------------------------------------------------------------------------
+6. WHICH LICENSE DID YOU PURCHASE?
+--------------------------------------------------------------------------------
+  Check your marketplace order confirmation (JVZoo / WarriorPlus /
+  Gumroad receipt) for which tier — Regular or Extended — applies to
+  your purchase. If you're the seller distributing this Template to
+  your own buyers, replace this section with your own generated
+  per-purchase license text before distribution, so each buyer sees
+  their own order details and license tier.
+
+================================================================================
+ End of license.
+================================================================================

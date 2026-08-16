@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — AURUM</title>
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb gold" style="width:420px;height:420px; top:10%; left:50%; transform:translateX(-50%);"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">AURUM</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="features.html" data-i18n="nav_features">Features</a></li>
+      <li><a href="pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="blockchain.html" data-i18n="nav_blockchain">Blockchain</a></li>
+      <li class="nav-more" id="navMore">
+        <a href="#" data-i18n="nav_more">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-more-menu">
+          <a href="about.html"><span data-i18n="nav_about">About</span></a>
+          <a href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
+          <a href="contact.html"><span data-i18n="nav_contact">Contact</span></a>
+          <a href="login.html"><span data-i18n="nav_login">Login</span></a>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+      <a href="index.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="error-page">
+  <div class="container">
+    <div class="error-code">404</div>
+    <h1 data-i18n="error_title">Page not found</h1>
+    <p data-i18n="error_desc">The page you're looking for may have been moved, renamed, or doesn't exist.</p>
+
+    <div class="error-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" data-i18n-placeholder="error_search_placeholder" placeholder="Search AURUM…">
+      <button type="button" data-i18n="error_search_btn">Search</button>
+    </div>
+
+    <a href="index.html" class="btn-secondary" data-i18n="error_home">Back to Home</a>
+  </div>
+</section>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  function applyPlaceholders(){
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+      const dict = translations[currentLang];
+      const key = el.getAttribute('data-i18n-placeholder');
+      if(dict && dict[key]) el.setAttribute('placeholder', dict[key]);
+    });
+  }
+  document.querySelectorAll('.lang-menu button').forEach(b=> b.addEventListener('click', ()=> setTimeout(applyPlaceholders, 0)));
+  applyPlaceholders();
+});
+</script>
+</body>
+</html>

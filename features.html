@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — AURUM</title>
+<meta name="description" content="Explore every AURUM feature: AI-powered investing, blockchain security, real-time analytics, and more.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/ethers/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb gold" style="width:460px;height:460px; top:-80px; right:-160px;"></div>
+<div class="glow-orb cyan" style="width:420px;height:420px; top:60%; left:-180px;"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">AURUM</a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="features.html" class="active" data-i18n="nav_features">Features</a></li>
+      <li><a href="pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="blockchain.html" data-i18n="nav_blockchain">Blockchain</a></li>
+      <li class="nav-more" id="navMore">
+        <a href="#" data-i18n="nav_more">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-more-menu">
+          <a href="about.html"><span data-i18n="nav_about">About</span></a>
+          <a href="blog.html"><span data-i18n="nav_blog">Blog</span></a>
+          <a href="contact.html"><span data-i18n="nav_contact">Contact</span></a>
+          <a href="login.html"><span data-i18n="nav_login">Login</span></a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+
+      <button class="btn-wallet" id="walletBtn">
+        <span class="dot"></span>
+        <span id="walletLabel" data-i18n="wallet_connect">Connect Wallet</span>
+      </button>
+
+      <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav_home">Home</a><span class="sep">/</span><span data-i18n="feat_crumb">Features</span>
+    </div>
+    <span class="eyebrow" data-i18n="features_eyebrow">Why Aurum</span>
+    <h1 data-i18n="feat_head_title">Built for serious investors</h1>
+    <p data-i18n="feat_head_sub">Every tool AURUM ships with, explained — from AI signals to custody-grade security.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split">
+      <div class="split-media">
+        <picture>
+          <source srcset="assets/images/ai-copilot.webp" type="image/webp">
+          <img src="assets/images/ai-copilot.png" alt="AURUM AI copilot character holding a phone with live portfolio charts, surrounded by security, wallet and blockchain icons" loading="lazy" width="900" height="1123">
+        </picture>
+      </div>
+      <div class="split-copy">
+        <span class="eyebrow" data-i18n="copilot_eyebrow">Your AI Copilot</span>
+        <h2 data-i18n="copilot_title">An assistant that never sleeps</h2>
+        <p data-i18n="copilot_desc">AURUM's AI copilot watches your portfolio continuously — flagging risk, surfacing opportunities, and explaining every move in plain language.</p>
+        <ul class="split-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="copilot_li1">Personalized daily briefings on your holdings</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="copilot_li2">Plain-language explanations for every AI signal</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="copilot_li3">Custom alerts for price, volatility, and news events</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="features_eyebrow">Why Aurum</span>
+      <h2 data-i18n="feat_grid_title">Platform capabilities</h2>
+      <p data-i18n="feat_grid_sub">A closer look at what powers the AURUM experience.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 00-5 5v2a5 5 0 0010 0V7a5 5 0 00-5-5z"/><path d="M8 14v2a4 4 0 008 0v-2"/><path d="M12 20v2"/></svg></div>
+        <h3 data-i18n="f1_title">AI-Powered Investing</h3>
+        <p data-i18n="f1_desc">Predictive models scan markets around the clock to surface opportunities before they trend.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <h3 data-i18n="f2_title">Blockchain Security</h3>
+        <p data-i18n="f2_desc">Every transaction is verified on-chain, giving you a transparent and tamper-proof record.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 5-8"/></svg></div>
+        <h3 data-i18n="f3_title">Real-Time Analytics</h3>
+        <p data-i18n="f3_desc">Live dashboards track every position with millisecond-fresh pricing and risk signals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+        <h3 data-i18n="f4_title">Bank-Grade Protection</h3>
+        <p data-i18n="f4_desc">Multi-layer encryption and cold-storage custody keep your assets protected at every step.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+        <h3 data-i18n="f5_title">Portfolio Automation</h3>
+        <p data-i18n="f5_desc">Set rules once and let AURUM rebalance, harvest gains, and manage risk automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16"/></svg></div>
+        <h3 data-i18n="f6_title">Multi-Wallet Support</h3>
+        <p data-i18n="f6_desc">Connect MetaMask, WalletConnect, and hardware wallets from a single dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg></div>
+        <h3 data-i18n="f7_title">Global Market Access</h3>
+        <p data-i18n="f7_desc">Trade crypto, equities, and tokenized assets across markets from one account.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3 data-i18n="f8_title">24/7 Priority Support</h3>
+        <p data-i18n="f8_desc">A dedicated team of specialists is on call around the clock, in five languages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-section">
+      <span class="eyebrow" data-i18n="cta_eyebrow">Start Today</span>
+      <h2 data-i18n="feat_cta_title">See it all in action</h2>
+      <p data-i18n="feat_cta_sub">Start your free AURUM account and explore every feature yourself — no card required.</p>
+      <div class="cta-actions">
+        <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+        <a href="index.html" class="btn-secondary" data-i18n="cta_talk">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;">AURUM</div>
+    <p data-i18n="footer_text">© 2026 AURUM. The Future of Digital Wealth.</p>
+    <div class="foot-links">
+      <a href="#" data-i18n="foot_privacy">Privacy Policy</a>
+      <a href="#" data-i18n="foot_terms">Terms of Service</a>
+      <a href="#" data-i18n="foot_license">License</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>

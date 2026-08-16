@@ -1,0 +1,527 @@
+================================================================================
+ AURUM — Premium Fintech & Crypto HTML Template
+ Documentation & Setup Guide
+ Version 1.0 — 2026
+================================================================================
+
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. What's Included
+2. Folder Structure
+3. Quick Start
+4. Editing Text & Translations (5 Languages)
+5. Editing Colors, Fonts & Design Tokens
+6. Adding a New Page
+7. The Navbar "More" Menu
+8. Wallet Connect (Web3)
+9. The 3D Blockchain Globe
+10. Performance Notes
+11. Browser Support
+12. Credits & Third-Party Libraries
+13. License
+14. Support
+15. The Sales Page (sales.html)
+
+
+1. WHAT'S INCLUDED
+--------------------------------------------------------------------------------
+  index.html         Homepage — hero, features, CTA
+  features.html       Full features / capabilities page
+  pricing.html        Monthly/yearly pricing, 3 tiers, FAQ
+  dashboard.html       Dashboard preview — stats, live charts, transactions table
+  blockchain.html      Blockchain-focused landing page
+  about.html         Company story, mission, team, stats
+  blog.html          Featured post + article grid
+  contact.html        Contact form + company info
+  login.html         Login / Sign up (tabbed, + wallet login)
+  404.html          Error page
+  sales.html         Marketing/sales landing page for the template itself
+                (for JVZoo / WarriorPlus / Gumroad listings — separate
+                from the demo site above)
+  documentation.txt     This file
+  license.txt        Full license terms (Regular / Extended tiers)
+  assets/css/style.css   Shared design system (colors, type, components, layout)
+  assets/js/i18n.js     All translated text (EN / AR / ZH / HI / FR) + language switcher
+  assets/js/main.js     Wallet connect, navigation, starfield background,
+              FAQ accordion, and scroll/entrance animations
+  assets/js/interactions.js Custom cursor, magnetic buttons, 3D tilt+glare
+              on cards (desktop only, respects reduced-motion)
+  assets/js/three-hero.js  Neural network 3D hero scene (index.html,
+              blockchain.html) — nodes, particles, mouse
+              interaction, bloom, all the resilience logic
+  assets/vendor/       Locally-hosted third-party libraries (Three.js,
+              GSAP, ScrollTrigger, ethers.js, Chart.js) — no CDN calls
+  assets/vendor/three/addons/ Three.js's official postprocessing chain
+              (Pass, ShaderPass, RenderPass, UnrealBloomPass,
+              EffectComposer + 2 shaders) used for the hero
+              scene's bloom effect
+  assets/dist/        OPTIONAL pre-minified production build
+              (style.min.css, i18n.min.js, main.min.js)
+  assets/images/       Illustrations used across the template
+
+This is a static HTML/CSS/JS template — no build step, no server required.
+It can be hosted anywhere: a plain web host, GitHub Pages, Netlify, Vercel,
+or bundled into WordPress/Webflow/PHP by copying the markup into a template.
+
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+  aurum/
+  ├── index.html / features.html / pricing.html / dashboard.html
+  ├── blockchain.html / about.html / blog.html / contact.html
+  ├── login.html / 404.html
+  ├── documentation.txt
+  └── assets/
+      ├── css/
+      │   └── style.css
+      ├── js/
+      │   ├── i18n.js
+      │   └── main.js
+      ├── vendor/            (all third-party libraries, hosted locally)
+      │   ├── three/three.min.js         (r128 / v0.128.0)
+      │   ├── gsap/gsap.min.js           (v3.12.5)
+      │   ├── gsap/ScrollTrigger.min.js  (v3.12.5)
+      │   ├── ethers/ethers.umd.min.js   (v5.7.2)
+      │   └── chartjs/chart.umd.min.js   (v4.5.0)
+      ├── dist/             (OPTIONAL minified production build)
+      │   ├── style.min.css
+      │   ├── i18n.min.js
+      │   └── main.min.js
+      └── images/
+          ├── ai-copilot.png
+          └── ai-copilot.webp
+
+Keep this folder structure intact — every page links to assets/ with a
+relative path, so the whole "aurum" folder must be uploaded together.
+
+The ONLY external resource any page loads is Google Fonts
+(fonts.googleapis.com / fonts.gstatic.com). Every other script — Three.js,
+GSAP, ScrollTrigger, ethers.js, Chart.js — is bundled locally under
+assets/vendor/, at the exact same pinned versions the site was built and
+tested against, so behavior is unchanged. This means the template runs
+fully offline except for font loading (see section 12 for how to remove
+even that dependency if you need a 100% offline build).
+
+A NOTE ON FILE ORGANIZATION: CSS lives in one file (style.css) with
+clearly commented sections (design tokens, navbar, hero, glassmorphism,
+micro-interactions, responsive, etc.) rather than split across several
+smaller files (glassmorphism.css, typography.css, animations.css...).
+Same for JS: i18n.js / main.js / interactions.js / three-hero.js are
+each a single focused file rather than split further per-feature. This
+is a deliberate choice, not an oversight — one file per concern means
+one Ctrl+F away from any rule, no import/load-order bugs to chase
+across six CSS files, and one fewer HTTP request per split-out file for
+buyers who don't set up bundling. If you prefer more granular files for
+your own workflow, the section comments already mark exactly where each
+would be cut.
+
+
+3. QUICK START
+--------------------------------------------------------------------------------
+  a) Unzip the aurum/ folder.
+  b) Open index.html directly in any modern browser to preview locally.
+  c) To go live, upload the entire aurum/ folder to your web host via FTP,
+     or drag-and-drop it into Netlify / Vercel / GitHub Pages.
+  d) Point your domain at index.html.
+
+No npm install, no build tools, no dependencies to compile. Three.js,
+GSAP, ScrollTrigger, ethers.js, and Chart.js are all bundled locally in
+assets/vendor/ — the only external resource is Google Fonts, so the
+site needs an internet connection only to load fonts (it will still
+render and function fully without one, just with fallback system
+fonts).
+
+
+4. EDITING TEXT & TRANSLATIONS (5 LANGUAGES)
+--------------------------------------------------------------------------------
+All visible copy lives in ONE place: assets/js/i18n.js
+
+Each language is an object with key: "value" pairs, e.g.:
+
+    en: {
+      hero_title_1: "Invest Smartly",
+      hero_title_2: "with AI Technology",
+      ...
+    }
+
+To change copy, edit the value — never the key. Keys are shared across all
+5 languages (en, ar, zh, hi, fr) and are matched to elements in the HTML via
+the data-i18n="key_name" attribute, e.g.:
+
+    <h1 data-i18n="hero_title_1">Invest Smartly</h1>
+
+Rules:
+  - Every key that exists in "en" should also exist in ar / zh / hi / fr,
+    or that language will silently fall back to the placeholder text
+    already written in the HTML.
+  - Arabic automatically switches the whole page to right-to-left (RTL)
+    layout and the Cairo font — no extra work needed.
+  - The selected language is remembered per-visitor via localStorage.
+  - To add a 6th language, duplicate one of the language blocks in
+    i18n.js, translate every value, add a matching <button data-lang="xx">
+    to the language menu in each HTML file, and add the font (if not
+    Latin script) to the Google Fonts link tag and the CSS
+    html[lang="xx"] rule in style.css.
+
+
+5. EDITING COLORS, FONTS & DESIGN TOKENS
+--------------------------------------------------------------------------------
+All design tokens are CSS custom properties at the top of assets/css/style.css:
+
+    --navy:        #0A1628   Primary background
+    --navy-light:  #0F1D32   Cards / panels
+    --navy-dark:   #070F1A   Deep background
+    --gold:        #FFD700   Primary / CTA / Brand
+    --gold-light:  #FFE44D   Hover / accent
+    --cyan:        #00D4FF   Links / active / glow
+    --white:       #FFFFFF   Headlines
+    --gray:        #8892A0   Body text
+    --success:     #00FF88   Positive / growth
+    --danger:      #FF4757   Negative / alert
+    --glass-bg:    rgba(255,255,255,0.03)  Card/overlay background
+    --glass-border:  rgba(255,255,255,0.08)  Card/overlay border
+    --glass-shadow:  0 8px 32px rgba(0,0,0,0.3)  Resting elevation
+    --glass-blur:   blur(20px) saturate(180%)  Backdrop blur recipe
+
+Change any hex value and it updates everywhere the variable is used —
+buttons, badges, borders, gradients, chart bars, etc.
+
+GLASSMORPHISM: every card-like surface (feature cards, pricing cards,
+team cards, dashboard stat cards, blog cards, gallery tiles, contact
+cards, forms, FAQ items, chart panels, etc.) shares one glass recipe
+driven entirely by the 4 --glass-* variables above, plus a shared hover
+rule near the bottom of style.css that adds a deeper shadow, a soft
+gold glow, and a brighter border on hover. Change the --glass-*
+variables once and every card updates together. The hero mockup panel
+and the About page's story panel intentionally use their own distinct,
+more dramatic elevation (they're the visual anchors of their sections)
+rather than the shared card recipe — that's a deliberate exception, not
+an oversight.
+
+Fonts (loaded via Google Fonts in the <head> of each page):
+    Inter               — body copy, UI text (--font-display)
+    Space Grotesk          — headings h1-h6, Latin only (--font-heading)
+    JetBrains Mono          — logo, numeric data: prices, stats, badges
+                    (--font-mono), with tabular-nums enabled
+                    on number displays for clean alignment
+    Cairo                — Arabic (body AND headings — Space
+                    Grotesk has no Arabic glyphs)
+    Noto Sans SC           — Chinese (body AND headings)
+    Noto Sans Devanagari       — Hindi (body AND headings)
+
+IMPORTANT: Space Grotesk is Latin-script only. For Arabic, Chinese, and
+Hindi, the html[lang="xx"] CSS overrides point BOTH --font-display and
+--font-heading at that language's proper font (Cairo / Noto Sans SC /
+Noto Sans Devanagari) instead — otherwise headings in those languages
+would silently fall back to a generic system font. If you add a 6th
+language with a non-Latin script, remember to override --font-heading
+for it too, not just --font-display.
+
+To swap a font, change the Google Fonts <link> URL and the matching
+--font-display / --font-heading / --font-mono variable (or the
+html[lang="xx"] overrides) in style.css.
+
+KINETIC HEADLINE (index.html only): the homepage's h1 ("Invest Smartly
+/ with AI Technology") splits into word-level spans and animates in
+with a staggered slide-up (assets/js/main.js, initKineticHero()). It's
+word-level rather than letter-level on purpose — splitting Arabic or
+Hindi text into individual characters would break their letter-joining
+/ conjunct shaping. It re-runs automatically after every language
+switch via a lightweight 'aurum:languagechange' event dispatched from
+i18n.js, so translated headlines animate correctly too.
+
+
+6. ADDING A NEW PAGE
+--------------------------------------------------------------------------------
+All 10 pages from the original product plan are included: Home, Features,
+Pricing, Dashboard, Blockchain, About, Blog, Contact, Login, and 404.
+To add an 11th page of your own:
+
+  a) Duplicate the page closest in purpose.
+  b) Keep the <head> CDN links and assets/css/style.css reference as-is.
+  c) Keep the <header> block identical so navigation stays consistent —
+     just update which nav link has class="active".
+  d) Replace the <section> content between header and footer.
+  e) Add new data-i18n keys to ALL 5 language blocks in i18n.js for any
+     new copy.
+  f) Link the new page from the navbar (see section 7 if the bar is
+     already full).
+
+
+7. THE NAVBAR "MORE" MENU
+--------------------------------------------------------------------------------
+To keep the navbar from overflowing, only 5 primary links show directly
+(Home, Features, Pricing, Dashboard, Blockchain). About, Blog, Contact,
+and Login live in a "More" dropdown. You can move any link between the
+main bar and the "More" menu at any time — it's plain HTML, no
+configuration file involved.
+
+
+8. WALLET CONNECT (WEB3)
+--------------------------------------------------------------------------------
+The "Connect Wallet" button (navbar, and the buttons on blockchain.html)
+uses ethers.js to request a connection from any browser wallet extension
+(MetaMask, Rabby, Coinbase Wallet, etc.) via window.ethereum.
+
+  - If no wallet extension is installed, the button shows
+    "Install MetaMask" for a couple of seconds, then resets. This is
+    expected behavior, not a bug.
+  - On success, the button displays a shortened wallet address
+    (e.g. 0x71C…9e3F).
+  - This connects a REAL wallet but does not move funds or read balances
+    on its own — it's a starting point. Wiring it to real balance
+    reads, transactions, or a specific chain is custom backend/contract
+    work outside the scope of this front-end template.
+
+
+8.5 DASHBOARD CHARTS (dashboard.html)
+--------------------------------------------------------------------------------
+The performance line chart and allocation doughnut chart use Chart.js
+with several upgrades beyond the library defaults, all configured
+inline in dashboard.html's own <script> block:
+
+  - Gradient fill under the line chart (a real canvas gradient, not a
+    flat translucent color)
+  - A soft glow drawn behind every data point (pointGlowPlugin)
+  - A custom glassmorphism tooltip — Chart.js tooltips are drawn INSIDE
+    the canvas bitmap by default, which can't use backdrop-filter (it's
+    not a real DOM element). Both charts instead use Chart.js's
+    "external" tooltip mode (glassTooltip() function), which renders
+    into an actual <div id="chartjs-glass-tooltip"> that gets the same
+    blur/border/shadow treatment as every other card on the site.
+  - The line chart draws itself progressively from left to right on
+    load, using Chart.js v4's per-point animation delay (each point's
+    x-position animates in with a delay proportional to its index) —
+    this is the officially documented Chart.js technique for a
+    "drawing" line effect, not a custom hack.
+  - Each of the 4 stat cards has a small inline sparkline
+    (.ds-sparkline canvases) showing a lightweight trend line — green
+    for an upward trend, red for downward, gray for flat. Values come
+    from a simple comma-separated data-values attribute on the canvas,
+    so swapping in your own trend data is just editing that attribute.
+  - All the stat cards (including the dashboard's chart panels) are
+    already part of the 3D tilt + glare system from assets/js/interactions.js
+    (perspective 1000px, ±10° rotation based on mouse position) — no
+    extra setup needed, it's the same system covering every card
+    sitewide.
+
+
+9. THE 3D BLOCKCHAIN GLOBE
+--------------------------------------------------------------------------------
+The hero visual on index.html and blockchain.html is a custom Three.js
+"neural network" scene (assets/js/three-hero.js), built entirely from
+procedural geometry — no 3D model files to manage:
+
+  - Gold nodes connected by cyan lines where nodes are close enough
+  - Small drifting particles moving through the network
+  - Nodes gently repel away from the mouse cursor and spring back
+  - The camera drifts on a slow automatic path
+  - Soft bloom post-processing on desktop (skipped on mobile for
+    performance — see below)
+
+Performance & resilience built in:
+  - Rendering pauses automatically via IntersectionObserver when the
+    hero scrolls out of view
+  - Node/particle counts drop automatically below 768px width
+  - Bloom post-processing (the heaviest part) is skipped on mobile;
+    the scene still renders, just without the extra glow passes
+  - Pixel ratio is capped at 2 regardless of device
+  - If prefers-reduced-motion is on, the scene renders one static
+    frame with no motion
+  - If WebGL isn't available at all, the canvas is hidden and a
+    static two-tone gradient (.webgl-fallback CSS class) is shown
+    instead — the page never breaks, it just loses the 3D effect
+
+Bloom requires a small chain of Three.js's official (non-module)
+postprocessing add-ons, vendored locally at assets/vendor/three/addons/:
+Pass.js, CopyShader.js, LuminosityHighPassShader.js, MaskPass.js,
+ShaderPass.js, RenderPass.js, UnrealBloomPass.js, EffectComposer.js —
+load order matters (Pass before anything that extends it; CopyShader
+and LuminosityHighPassShader before UnrealBloomPass and EffectComposer,
+which both depend on them). Each page that needs the scene loads them
+in that exact order right after three.min.js — copy that same block if
+you add the scene to a new page.
+
+Colors, node/particle counts, link distance, and bloom strength are all
+adjustable via the options object passed to initNeuralHero() at the
+bottom of each page, e.g.:
+    initNeuralHero('globe-canvas-full', { nodeCountDesktop:60, nodeCountMobile:18 });
+
+Note: the original lightweight wireframe-icosahedron function (initGlobe(),
+still present in assets/js/main.js) is no longer called by default but is
+left intact and fully working — a simpler, dependency-free fallback you
+can swap back to on a per-page basis if you ever want the 3D visual
+without the bloom/postprocessing overhead.
+
+
+10. PERFORMANCE NOTES
+--------------------------------------------------------------------------------
+  - Images use WebP with a PNG fallback and loading="lazy" where
+    appropriate. The PNG fallback is palette-optimized to stay well
+    under 1MB even as a rarely-used fallback path.
+  - CSS and JS are already separated from HTML (no inline style bloat)
+    for better caching across pages.
+  - An OPTIONAL pre-minified production build is included at
+    assets/dist/ — style.min.css, i18n.min.js, main.min.js,
+    interactions.min.js, and three-hero.min.js. These are generated
+    from the exact same source files documented in sections 4-5, 8, and
+    9 above (minified with clean-css / terser), so behavior is
+    identical, just smaller over the wire. To use them: in every
+    page's <head>/<body>, swap:
+        assets/css/style.css     →  assets/dist/style.min.css
+        assets/js/i18n.js       →  assets/dist/i18n.min.js
+        assets/js/main.js       →  assets/dist/main.min.js
+        assets/js/interactions.js  →  assets/dist/interactions.min.js
+        assets/js/three-hero.js   →  assets/dist/three-hero.min.js
+    KEEP EDITING THE ORIGINAL FILES in assets/css/ and assets/js/ — they
+    remain the source of truth. Re-run your minifier of choice (or ask
+    an AI assistant to) after any edit if you want assets/dist/ to stay
+    in sync. The vendored libraries in assets/vendor/ are already
+    minified upstream and need no further optimization.
+  - The 3D globe and GSAP scroll animations are the heaviest runtime
+    cost; both are disabled automatically for users with
+    "reduce motion" accessibility settings enabled.
+
+
+10.5 RTL, RESPONSIVE & FINISHING DETAILS
+--------------------------------------------------------------------------------
+RTL fixes: the nav-link hover underline and a couple of decorative blog
+accents used physical left/right positioning that didn't mirror
+correctly under Arabic — they've been switched to logical properties
+(inset-inline-start/end), consistent with the rest of the template.
+The navbar, dashboard sidebar, and grid layouts already mirror
+correctly on their own — CSS Grid and Flexbox both reverse their main
+axis automatically under dir="rtl", so no manual row-reverse rules were
+needed there.
+
+Dashboard charts are deliberately NOT mirrored (no scaleX(-1)) in
+Arabic. Time-series and trend charts read left-to-right by convention
+in virtually every professional dashboard, including Arabic-language
+fintech products — flipping a price history so the most recent point
+is on the left is confusing regardless of reading direction, not just
+unfamiliar. If your use case genuinely needs mirrored charts, wrap the
+two <canvas> elements in dashboard.html with a container and add:
+    [dir="rtl"] .dash-charts canvas{ transform:scaleX(-1); }
+    [dir="rtl"] .dash-charts canvas + *{ transform:scaleX(-1); } /* re-flip text/labels if needed */
+(and expect to also re-flip any in-chart labels, which is why it's left
+as an opt-in rather than applied by default.)
+
+Responsive: breakpoints are 576px and 992px (documented in section 3 of
+the design system) rather than the 640/1024/1280 scheme sometimes used
+elsewhere — verified to render correctly at iPhone SE (375px), iPhone
+14 (390px), iPad portrait (768px, gets the stacked mobile treatment)
+and iPad landscape / small desktop (1024px+, gets the full desktop
+grid). The dashboard specifically: the sidebar becomes a horizontal
+scrollable row, the 4 stat cards go 4→2→1 columns, and the two chart
+panels stack to a single column, all before 992px.
+
+Mobile-specific behavior already covered elsewhere in this doc and
+worth confirming as a checklist:
+  - Custom cursor & magnetic buttons: fully disabled on touch (section
+    on interactions.js)
+  - Three.js hero scene: node/particle counts drop and bloom is
+    skipped below 768px (section 9)
+  - prefers-reduced-motion: disables cursor, magnetic pull, tilt,
+    kinetic typography, and freezes the 3D scene on one static frame
+
+Finishing details:
+  - A very subtle fixed film-grain noise texture (SVG fractal noise,
+    3% opacity, pointer-events:none) sits above the whole page —
+    body::before in style.css. Purely decorative, zero layout impact.
+  - A reusable .gradient-text utility class (gold → cyan) is available
+    for any element, generalized from the technique already used on
+    the hero headline's second line.
+  - Both dashboard chart panels show a shimmer skeleton until Chart.js
+    finishes initializing, then crossfade into the chart's own
+    left-to-right draw-in animation.
+  - Scanlines (a CRT/retro overlay effect) are intentionally NOT
+    applied by default — it reads more "hacker terminal" than the
+    clean premium-fintech aesthetic the rest of the template is going
+    for, and the brief itself marks it optional. If you want it, add:
+        .scanlines::after{
+          content:'';position:absolute;inset:0;pointer-events:none;
+          background:repeating-linear-gradient(0deg,transparent,transparent 2px,
+            rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+        }
+    and put class="scanlines" (with position:relative) on any section.
+
+
+11. BROWSER SUPPORT
+--------------------------------------------------------------------------------
+Tested on current versions of Chrome, Edge, Safari, and Firefox
+(desktop and mobile). Uses modern CSS (backdrop-filter, CSS custom
+properties, CSS Grid) — not supported on Internet Explorer.
+
+
+12. CREDITS & THIRD-PARTY LIBRARIES
+--------------------------------------------------------------------------------
+  Three.js (v0.128.0 / r128)  3D rendering — https://threejs.org
+  GSAP + ScrollTrigger (v3.12.5)  Animation — https://gsap.com
+  ethers.js (v5.7.2)      Wallet connection — https://docs.ethers.org
+  Chart.js (v4.5.0)      Dashboard charts — https://www.chartjs.org
+  Google Fonts       Inter, Space Grotesk, JetBrains Mono, Cairo,
+                Noto Sans SC,
+                Noto Sans Devanagari
+
+All of the above (except Google Fonts) are bundled locally under
+assets/vendor/ at these exact pinned versions — no CDN calls, no
+internet dependency for the app logic itself. This also means the
+template will keep working even if a future version of one of these
+libraries introduces breaking changes upstream; nothing updates out
+from under you.
+
+To go fully offline (including fonts): download the Inter, Space Grotesk, JetBrains Mono,
+Cairo, Noto Sans SC, and Noto Sans Devanagari font files from Google
+Fonts, place them under assets/fonts/, add @font-face rules to the top
+of style.css, and remove the two <link> tags to fonts.googleapis.com /
+fonts.gstatic.com from each page's <head>.
+
+All bundled libraries are used under their respective open-source
+licenses (MIT for Three.js, GSAP's no-charge license for standard use,
+MIT for ethers.js and Chart.js). No paid API keys or accounts are
+required to run this template.
+
+
+13. LICENSE
+--------------------------------------------------------------------------------
+Full license terms now live in the separate license.txt file included
+in this package — covering Regular vs Extended tiers, what's permitted,
+what's never permitted (e.g. reselling the raw template files as your
+own product), and the licenses of every bundled third-party library.
+
+Read license.txt before distributing or reselling anything built with
+this template.
+
+
+14. SUPPORT
+--------------------------------------------------------------------------------
+For setup questions or bug reports, use the support channel listed on
+your marketplace purchase page. Please include:
+  - The page/file where the issue occurs
+  - Browser + OS
+  - A screenshot or screen recording if visual
+
+15. THE SALES PAGE (sales.html)
+--------------------------------------------------------------------------------
+sales.html is NOT part of the AURUM demo site's own navigation — it's a
+separate marketing/landing page meant for wherever you list this
+template for sale (JVZoo, WarriorPlus, Gumroad, your own store, etc.).
+
+It links out to the live demo pages (index.html, features.html, etc.)
+via "View Live Demo" buttons, and includes:
+  - A hero pitch with launch-pricing kicker
+  - A visual gallery of all 10 pages with links to each
+  - A 10-item feature grid explaining what's included
+  - A tech-stack badge row
+  - Three license tiers (Regular / Extended / Agency) matching
+    license.txt — update the "Get License" button hrefs (currently "#")
+    to point to your actual checkout links on your chosen marketplace
+  - An FAQ section
+  - It supports all 5 languages, same as every other page
+
+Before publishing, replace the "#" hrefs on the three license buttons
+with your real checkout/buy links.
+
+================================================================================
+ End of documentation.
+================================================================================
